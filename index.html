@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 銘恩籃球隊｜出席及賬目總覽</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #ea580c;
+    --accent-soft: #fff7ed;
+    --accent-2: #0284c7;
+    --accent-2-soft: #f0f9ff;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .ball {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    display: grid; place-items: center; font-size: 26px;
+    box-shadow: 0 6px 16px rgba(234,88,12,0.4);
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: 0.2px; }
+  .subtitle { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: #c2410c; border-color: #c2410c; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin-top: -18px; position: relative; z-index: 2;
+  }
+  .kpi {
+    background: var(--surface); border-radius: var(--radius); padding: 16px 18px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi.ok .kpi-val { color: var(--ok); }
+  .kpi.accent .kpi-val { color: var(--accent); }
+  .kpi.blue .kpi-val { color: var(--accent-2); }
+
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin: 20px 0 14px; background: var(--surface); padding: 6px;
+    border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .tab {
+    flex: 1 1 140px; border: 0; background: transparent; color: var(--muted);
+    padding: 10px 14px; border-radius: 9px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .tab:hover { color: var(--ink); background: var(--surface-2); }
+  .tab.active { background: var(--ink); color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px;
+  }
+  .card-head {
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-2);
+  }
+  .card-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .card-desc { font-size: 12px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .search {
+    border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px;
+    font-size: 13px; background: #fff; min-width: 180px;
+  }
+  .pill {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  .paid-bar {
+    padding: 12px 18px; background: #fff; border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px;
+  }
+  .progress { flex: 1 1 200px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: var(--ok); transition: width .25s ease; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: var(--surface-2); font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.ctr, th.ctr { text-align: center; }
+
+  tr.group-row { cursor: pointer; transition: background .12s; }
+  tr.group-row:hover { background: #f8fafc; }
+  tr.group-row.is-paid { background: var(--ok-soft); }
+  tr.group-row.is-paid:hover { background: #dcfce7; }
+  tr.detail-row { display: none; background: #f8fafc; }
+  tr.detail-row.open { display: table-row; }
+  .member-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 4px; }
+  .member-chip {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 7px 10px; font-size: 12px; min-width: 190px;
+  }
+  .member-chip strong { color: var(--ink); }
+  .member-chip .meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700;
+  }
+  .badge-orange { background: var(--accent-soft); color: var(--accent); }
+  .badge-blue { background: var(--accent-2-soft); color: var(--accent-2); }
+  .badge-green { background: var(--ok-soft); color: var(--ok); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+  .badge-red { background: var(--bad-soft); color: var(--bad); }
+
+  input[type="checkbox"].paid-cb {
+    width: 18px; height: 18px; accent-color: var(--ok); cursor: pointer;
+  }
+
+  /* Matrix */
+  .matrix-wrap { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
+  table.matrix { border-collapse: separate; border-spacing: 0; font-size: 12px; }
+  table.matrix th, table.matrix td {
+    padding: 7px 6px; border-bottom: 1px solid var(--line); border-right: 1px solid #f1f5f9;
+    text-align: center; white-space: nowrap;
+  }
+  table.matrix thead th {
+    position: sticky; top: 0; z-index: 3; background: #0f172a; color: #fff;
+    font-size: 11px; font-weight: 700;
+  }
+  table.matrix .sticky-col {
+    position: sticky; left: 0; z-index: 2; text-align: left; padding-left: 12px; padding-right: 10px;
+    background: #fff; font-weight: 700; border-right: 2px solid var(--line); min-width: 132px;
+  }
+  table.matrix thead .sticky-col { z-index: 4; background: #0f172a; }
+  table.matrix tr.m-group { cursor: pointer; }
+  table.matrix tr.m-group:hover td { background: #fff7ed; }
+  table.matrix tr.m-member { display: none; }
+  table.matrix tr.m-member.open { display: table-row; }
+  table.matrix tr.m-member .sticky-col {
+    padding-left: 26px; font-weight: 500; color: #334155; background: #f8fafc;
+  }
+  table.matrix tr.m-member td { background: #f8fafc; }
+  table.matrix tr.m-total td {
+    position: sticky; bottom: 0; z-index: 2; background: #f1f5f9; font-weight: 800;
+    border-top: 2px solid #cbd5e1;
+  }
+  table.matrix tr.m-total .sticky-col { background: #f1f5f9; z-index: 3; }
+  .cell-dot { color: #cbd5e1; }
+  .cell-hit {
+    display: inline-grid; place-items: center; min-width: 22px; height: 22px;
+    border-radius: 6px; font-weight: 800; font-size: 11px; padding: 0 4px;
+  }
+  .lvl-1 { background: #ffedd5; color: #c2410c; }
+  .lvl-2 { background: #fdba74; color: #7c2d12; }
+  .lvl-3 { background: #fb923c; color: #fff; }
+  .lvl-4 { background: #ea580c; color: #fff; }
+  .cell-chk {
+    display: inline-grid; place-items: center; width: 20px; height: 20px;
+    border-radius: 5px; background: #dcfce7; color: #15803d; font-weight: 800;
+  }
+
+  /* Chart */
+  .chart { padding: 18px; }
+  .bar-row {
+    display: grid; grid-template-columns: 74px 1fr 120px; align-items: center;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .bar-month { font-weight: 700; font-size: 13px; }
+  .bar-tracks { display: flex; flex-direction: column; gap: 4px; }
+  .bar-line { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+  .bar { height: 12px; border-radius: 6px; transition: width .35s ease; }
+  .bar.rev { background: linear-gradient(90deg, #0ea5e9, #0284c7); }
+  .bar.rent { background: linear-gradient(90deg, #f97316, #ea580c); }
+  .bar-net { text-align: right; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .net-pos { color: var(--ok); }
+  .net-neg { color: var(--bad); }
+
+  /* Sessions grid */
+  .session-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px; padding: 16px;
+  }
+  .s-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff;
+  }
+  .s-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .s-date { font-weight: 800; font-size: 15px; }
+  .s-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .p-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .p-tag {
+    font-size: 11px; background: #f1f5f9; color: #334155;
+    padding: 3px 7px; border-radius: 6px;
+  }
+  .s-note { margin-top: 8px; font-size: 11px; color: #92400e; background: var(--warn-soft); padding: 5px 8px; border-radius: 6px; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease; z-index: 99; box-shadow: 0 10px 25px rgba(15,23,42,0.25);
+  }
+  .toast.show { opacity: 1; }
+
+  .muted { color: var(--muted); }
+  .caret { display: inline-block; width: 14px; transition: transform .15s; color: var(--muted); }
+  .open-caret { transform: rotate(90deg); }
+
+  .pay-card {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+    padding: 18px 20px; background: linear-gradient(135deg, #fff 0%, #fff7ed 100%);
+  }
+  .pay-qr {
+    width: 148px; height: 148px; object-fit: cover; border-radius: 12px;
+    border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow);
+  }
+  .pay-info { flex: 1 1 260px; }
+  .pay-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+  .fps-box {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 12px;
+    padding: 10px 14px; margin-top: 8px;
+  }
+  .fps-id {
+    font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 20px; }
+    .bar-row { grid-template-columns: 64px 1fr 90px; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div class="brand">
+        <div class="ball">🏀</div>
+        <div>
+          <h1>2026 銘恩籃球隊｜出席及賬目總覽</h1>
+          <p class="subtitle">大埔體育館（星期二 21:00–23:00）｜統計期間：2026-01-27 至 2026-12-22｜每人每次 HK$30｜場租 HK$296／場</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-ghost" onclick="copyCollectionMsg()">📋 複製 Signal 催數訊息</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ 列印／存 PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis">
+    <div class="kpi blue">
+      <div class="kpi-label">已打場數／總人次</div>
+      <div class="kpi-val">23 場 / 266</div>
+      <div class="kpi-sub">2026-01-27 至 2026-12-22</div>
+    </div>
+    <div class="kpi accent">
+      <div class="kpi-label">總應收金額</div>
+      <div class="kpi-val">$8,276</div>
+      <div class="kpi-sub">波錢 $7,980 + 半場 $296</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">實際場租支出（24 場）</div>
+      <div class="kpi-val">$7,104</div>
+      <div class="kpi-sub">已打 23 場佔 $6,808</div>
+    </div>
+    <div class="kpi ok">
+      <div class="kpi-label">暫時結餘</div>
+      <div class="kpi-val">+$1,172</div>
+      <div class="kpi-sub">總應收 $8,276 − 場租 $7,104</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="collect">💰 收錢總覽（17 人）</button>
+    <button class="tab" data-tab="matrix">📅 出場矩陣（23 場）</button>
+    <button class="tab" data-tab="pnl">📊 收支結餘（各月）</button>
+    <button class="tab" data-tab="sessions">📝 場次明細（逐場）</button>
+  </nav>
+
+  <!-- TAB 1: COLLECT -->
+  <section class="panel active" id="panel-collect">
+    <div class="card">
+      <div class="pay-card">
+        <img class="pay-qr" src="payme-qr.jpg" alt="PayMe PayCode QR - Chun Hay Ko" />
+        <div class="pay-info">
+          <h2 class="pay-title">💳 過數資料｜PayMe / FPS 轉數快</h2>
+          <div class="card-desc">收款人：<strong>Chun Hay Ko</strong>（一掃左邊 PayMe PayCode，或用 FPS 轉數快識別碼過數）</div>
+          <div class="fps-box">
+            <span style="font-size:12px;font-weight:700;color:var(--muted)">FPS ID</span>
+            <span class="fps-id">123658122</span>
+            <button class="btn btn-primary" style="padding:6px 12px;font-size:12px" onclick="copyFps()">複製 FPS</button>
+          </div>
+          <div class="card-desc" style="margin-top:8px">過數後請喺群組留言或截圖確認，方便勾選「已收」。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">按聯絡人收錢表（點擊任意一行展開朋友明細）</h2>
+          <div class="card-desc">勾選「已收」會自動儲存喺你呢部機嘅瀏覽器（localStorage），唔會遺失。</div>
+        </div>
+        <div class="controls">
+          <input class="search" id="collect-search" placeholder="搜尋聯絡人或朋友名…" />
+          <button class="btn" onclick="resetPaid()">重設勾選</button>
+        </div>
+      </div>
+      <div class="paid-bar">
+        <span>已收：<strong id="paid-sum" style="color:var(--ok)">$0</strong></span>
+        <span>未收：<strong id="unpaid-sum" style="color:var(--accent)">$8,276</strong></span>
+        <div class="progress"><span id="paid-bar-fill" style="width:0%"></span></div>
+        <span class="muted" id="paid-pct">0%</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th class="ctr" style="width:62px">已收</th>
+              <th>收錢聯絡人</th>
+              <th class="num">人次</th>
+              <th class="num">波錢</th>
+              <th class="num">半場場租</th>
+              <th class="num">應收總額</th>
+              <th style="width:120px" class="ctr">操作</th>
+            </tr>
+          </thead>
+          <tbody id="collect-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MATRIX -->
+  <section class="panel" id="panel-matrix">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">出場矩陣（聯絡人 × 23 場）</h2>
+          <div class="card-desc">數字代表該聯絡人當日出席總人數（本人 + 朋友）；點擊聯絡人列可展開每人逐格 <code>✓</code> 明細。</div>
+        </div>
+        <div class="controls">
+          <button class="pill active" data-range="all" onclick="setMatrixRange('all',this)">全年 (23)</button>
+          <button class="pill" data-range="h1" onclick="setMatrixRange('h1',this)">上半年 1–5 月 (11)</button>
+          <button class="pill" data-range="h2" onclick="setMatrixRange('h2',this)">下半年 7–12 月 (12)</button>
+          <button class="btn" onclick="toggleAllMatrix(true)">全部展開</button>
+          <button class="btn" onclick="toggleAllMatrix(false)">全部收合</button>
+        </div>
+      </div>
+      <div class="matrix-wrap" id="matrix-wrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: P&L -->
+  <section class="panel" id="panel-pnl">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">各月收入 vs 場租支出圖表</h2>
+          <div class="card-desc"><span style="color:#0284c7;font-weight:700">■</span> 總應收（波錢 + 半場）　<span style="color:#ea580c;font-weight:700">■</span> 實際場租支出</div>
+        </div>
+      </div>
+      <div class="chart" id="pnl-chart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">各月收支結餘明細</h2>
+        <span class="card-desc">3、6、9、10、11 月未獲場地通知，共無場次記錄；29/12 已付場租 $296，未打。</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>月份</th>
+              <th class="ctr">已打／付租</th>
+              <th class="num">波錢應收</th>
+              <th class="num">半場收入</th>
+              <th class="num">總應收</th>
+              <th class="num">場租支出</th>
+              <th class="num">月結餘</th>
+              <th>交費限期</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody id="pnl-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SESSIONS -->
+  <section class="panel" id="panel-sessions">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">場次明細（23 場）</h2>
+          <div class="card-desc">按月份篩選或搜尋任何隊員名稱。</div>
+        </div>
+        <div class="controls">
+          <input class="search" id="session-search" placeholder="搜尋隊員名或日期…" />
+          <div id="month-pills" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+        </div>
+      </div>
+      <div class="session-grid" id="session-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+const DATA = {"dates":["27/1","3/2","10/2","24/2","14/4","21/4","28/4","5/5","12/5","19/5","26/5","7/7","14/7","21/7","28/7","4/8","11/8","18/8","25/8","1/12","8/12","15/12","22/12"],"groups":[{"name":"Samson","ballFee":1770,"dateCounts":{"3/2":4,"14/7":2,"7/7":4,"1/12":0,"11/8":4,"8/12":3,"10/2":1,"27/1":4,"21/7":2,"24/2":4,"21/4":0,"5/5":3,"4/8":3,"22/12":1,"26/5":3,"15/12":3,"28/4":1,"14/4":0,"25/8":4,"19/5":2,"12/5":2,"28/7":6,"18/8":3},"totalFee":2066,"members":[{"amount":510,"dates":["27/1","3/2","10/2","24/2","28/4","5/5","12/5","19/5","7/7","14/7","21/7","28/7","4/8","11/8","18/8","25/8","8/12"],"name":"yum (samson frd)","count":17},{"amount":360,"dates":["27/1","3/2","24/2","12/5","7/7","21/7","28/7","4/8","11/8","18/8","25/8","15/12"],"name":"Samson frd (P)","count":12},{"amount":270,"dates":["27/1","3/2","24/2","5/5","19/5","26/5","7/7","28/7","22/12"],"name":"Samson","count":9},{"amount":120,"dates":["28/7","4/8","11/8","8/12"],"name":"lok him (samson frd)","count":4},{"amount":90,"dates":["24/2","28/7","11/8"],"name":"samson frd 座","count":3},{"amount":90,"dates":["28/7","25/8","8/12"],"name":"婊 (samson frd)","count":3},{"amount":60,"dates":["3/2","5/5"],"name":"samson frd (wah/華)","count":2},{"amount":30,"dates":["7/7"],"name":"kevin (samson frd)","count":1},{"amount":30,"dates":["26/5"],"name":"Samson Fd1","count":1},{"amount":30,"dates":["26/5"],"name":"Samson Fd2","count":1},{"amount":30,"dates":["15/12"],"name":"Samson frd (P frd frd)","count":1},{"amount":30,"dates":["15/12"],"name":"Samson frd (P frd)","count":1},{"amount":30,"dates":["27/1"],"name":"samson frd (日希)","count":1},{"amount":30,"dates":["25/8"],"name":"samson frd him","count":1},{"amount":30,"dates":["18/8"],"name":"samson frd（未寫名）","count":1},{"amount":30,"dates":["14/7"],"name":"Yuk (samson frd)","count":1}],"count":59,"halfFee":296},{"name":"吉","ballFee":1110,"dateCounts":{"3/2":1,"14/7":2,"7/7":3,"1/12":0,"11/8":2,"8/12":2,"10/2":2,"27/1":2,"21/7":2,"24/2":1,"21/4":1,"5/5":0,"4/8":3,"22/12":2,"26/5":2,"15/12":1,"28/4":2,"14/4":0,"25/8":1,"19/5":2,"12/5":2,"28/7":1,"18/8":3},"totalFee":1110,"members":[{"amount":450,"dates":["27/1","10/2","24/2","21/4","28/4","12/5","19/5","26/5","7/7","14/7","4/8","18/8","25/8","8/12","22/12"],"name":"吉","count":15},{"amount":390,"dates":["27/1","3/2","10/2","28/4","12/5","19/5","26/5","7/7","14/7","21/7","4/8","11/8","18/8"],"name":"聰 (吉fd)","count":13},{"amount":270,"dates":["7/7","21/7","28/7","4/8","11/8","18/8","8/12","15/12","22/12"],"name":"鋒（吉fd）","count":9}],"count":37,"halfFee":0},{"name":"曦","ballFee":720,"dateCounts":{"3/2":1,"14/7":3,"7/7":2,"1/12":2,"11/8":0,"8/12":3,"10/2":4,"27/1":0,"21/7":0,"24/2":0,"21/4":3,"5/5":0,"4/8":0,"22/12":0,"26/5":0,"15/12":0,"28/4":2,"14/4":2,"25/8":0,"19/5":0,"12/5":2,"28/7":0,"18/8":0},"totalFee":720,"members":[{"amount":300,"dates":["3/2","10/2","14/4","21/4","28/4","12/5","7/7","14/7","1/12","8/12"],"name":"曦","count":10},{"amount":270,"dates":["10/2","14/4","21/4","28/4","12/5","7/7","14/7","1/12","8/12"],"name":"sing (曦fd)","count":9},{"amount":90,"dates":["10/2","21/4","14/7"],"name":"hong (曦fd)","count":3},{"amount":60,"dates":["10/2","8/12"],"name":"denny (曦fd)","count":2}],"count":24,"halfFee":0},{"name":"Gohey","ballFee":660,"dateCounts":{"3/2":1,"14/7":1,"7/7":1,"1/12":1,"11/8":1,"8/12":1,"10/2":0,"27/1":1,"21/7":1,"24/2":1,"21/4":1,"5/5":1,"4/8":1,"22/12":1,"26/5":1,"15/12":1,"28/4":1,"14/4":1,"25/8":1,"19/5":1,"12/5":1,"28/7":1,"18/8":1},"totalFee":660,"members":[{"amount":660,"dates":["27/1","3/2","24/2","14/4","21/4","28/4","5/5","12/5","19/5","26/5","7/7","14/7","21/7","28/7","4/8","11/8","18/8","25/8","1/12","8/12","15/12","22/12"],"name":"Gohey","count":22}],"count":22,"halfFee":0},{"name":"Parco","ballFee":600,"dateCounts":{"3/2":3,"14/7":0,"7/7":1,"1/12":0,"11/8":0,"8/12":0,"10/2":0,"27/1":1,"21/7":0,"24/2":0,"21/4":2,"5/5":3,"4/8":0,"22/12":0,"26/5":1,"15/12":0,"28/4":4,"14/4":0,"25/8":0,"19/5":3,"12/5":2,"28/7":0,"18/8":0},"totalFee":600,"members":[{"amount":210,"dates":["21/4","28/4","5/5","12/5","19/5","26/5","7/7"],"name":"HM","count":7},{"amount":150,"dates":["3/2","21/4","28/4","5/5","19/5"],"name":"Parco","count":5},{"amount":60,"dates":["5/5","19/5"],"name":"Parco fd (Joe)","count":2},{"amount":30,"dates":["28/4"],"name":"parco fd (Nam)","count":1},{"amount":30,"dates":["28/4"],"name":"parco fd (星)","count":1},{"amount":30,"dates":["3/2"],"name":"Parco frd (Nicole)","count":1},{"amount":30,"dates":["27/1"],"name":"Parco frd (Preey)","count":1},{"amount":30,"dates":["3/2"],"name":"Parco frd (y)","count":1},{"amount":30,"dates":["12/5"],"name":"Wai (parco fd)","count":1}],"count":20,"halfFee":0},{"name":"Him","ballFee":600,"dateCounts":{"3/2":1,"14/7":1,"7/7":1,"1/12":2,"11/8":1,"8/12":0,"10/2":1,"27/1":1,"21/7":1,"24/2":1,"21/4":1,"5/5":1,"4/8":0,"22/12":1,"26/5":1,"15/12":0,"28/4":1,"14/4":1,"25/8":1,"19/5":1,"12/5":1,"28/7":0,"18/8":1},"totalFee":600,"members":[{"amount":570,"dates":["27/1","3/2","10/2","24/2","14/4","21/4","28/4","5/5","12/5","19/5","26/5","7/7","14/7","21/7","11/8","18/8","25/8","1/12","22/12"],"name":"Him","count":19},{"amount":30,"dates":["1/12"],"name":"Jason (him fd)","count":1}],"count":20,"halfFee":0},{"name":"Fung","ballFee":510,"dateCounts":{"3/2":0,"14/7":1,"7/7":0,"1/12":1,"11/8":1,"8/12":1,"10/2":0,"27/1":1,"21/7":1,"24/2":1,"21/4":1,"5/5":1,"4/8":0,"22/12":1,"26/5":1,"15/12":1,"28/4":1,"14/4":0,"25/8":1,"19/5":1,"12/5":0,"28/7":1,"18/8":1},"totalFee":510,"members":[{"amount":510,"dates":["27/1","24/2","21/4","28/4","5/5","19/5","26/5","14/7","21/7","28/7","11/8","18/8","25/8","1/12","8/12","15/12","22/12"],"name":"Fung","count":17}],"count":17,"halfFee":0},{"name":"Mic","ballFee":330,"dateCounts":{"3/2":0,"14/7":1,"7/7":0,"1/12":0,"11/8":0,"8/12":1,"10/2":0,"27/1":0,"21/7":1,"24/2":0,"21/4":1,"5/5":0,"4/8":0,"22/12":1,"26/5":1,"15/12":1,"28/4":0,"14/4":2,"25/8":0,"19/5":1,"12/5":1,"28/7":0,"18/8":0},"totalFee":330,"members":[{"amount":300,"dates":["14/4","21/4","12/5","19/5","26/5","14/7","21/7","8/12","15/12","22/12"],"name":"Mic","count":10},{"amount":30,"dates":["14/4"],"name":"Po Hong (Mic fd)","count":1}],"count":11,"halfFee":0},{"name":"9","ballFee":300,"dateCounts":{"3/2":0,"14/7":0,"7/7":1,"1/12":0,"11/8":0,"8/12":0,"10/2":1,"27/1":0,"21/7":0,"24/2":0,"21/4":1,"5/5":0,"4/8":0,"22/12":1,"26/5":0,"15/12":0,"28/4":0,"14/4":0,"25/8":0,"19/5":1,"12/5":1,"28/7":4,"18/8":0},"totalFee":300,"members":[{"amount":210,"dates":["10/2","21/4","12/5","19/5","7/7","28/7","22/12"],"name":"9","count":7},{"amount":30,"dates":["28/7"],"name":"9 fd 1","count":1},{"amount":30,"dates":["28/7"],"name":"9 fd 2","count":1},{"amount":30,"dates":["28/7"],"name":"9 fd 3","count":1}],"count":10,"halfFee":0},{"name":"賢","ballFee":270,"dateCounts":{"3/2":0,"14/7":0,"7/7":0,"1/12":0,"11/8":0,"8/12":0,"10/2":0,"27/1":0,"21/7":0,"24/2":0,"21/4":0,"5/5":0,"4/8":0,"22/12":0,"26/5":1,"15/12":0,"28/4":0,"14/4":0,"25/8":4,"19/5":0,"12/5":0,"28/7":4,"18/8":0},"totalFee":270,"members":[{"amount":90,"dates":["26/5","28/7","25/8"],"name":"賢","count":3},{"amount":30,"dates":["25/8"],"name":"賢 frd 1 Eddie","count":1},{"amount":30,"dates":["25/8"],"name":"賢 frd 2 Edgar","count":1},{"amount":30,"dates":["25/8"],"name":"賢 frd 3 Fai","count":1},{"amount":30,"dates":["28/7"],"name":"賢frd 1","count":1},{"amount":30,"dates":["28/7"],"name":"賢frd 2","count":1},{"amount":30,"dates":["28/7"],"name":"賢frd 3","count":1}],"count":9,"halfFee":0},{"name":"威","ballFee":240,"dateCounts":{"3/2":1,"14/7":1,"7/7":0,"1/12":0,"11/8":0,"8/12":0,"10/2":1,"27/1":1,"21/7":0,"24/2":1,"21/4":0,"5/5":0,"4/8":1,"22/12":0,"26/5":1,"15/12":0,"28/4":0,"14/4":1,"25/8":0,"19/5":0,"12/5":0,"28/7":0,"18/8":0},"totalFee":240,"members":[{"amount":240,"dates":["27/1","3/2","10/2","24/2","14/4","26/5","14/7","4/8"],"name":"威","count":8}],"count":8,"halfFee":0},{"name":"Jason","ballFee":240,"dateCounts":{"3/2":0,"14/7":1,"7/7":0,"1/12":0,"11/8":0,"8/12":1,"10/2":0,"27/1":1,"21/7":0,"24/2":0,"21/4":1,"5/5":1,"4/8":0,"22/12":1,"26/5":0,"15/12":0,"28/4":0,"14/4":1,"25/8":0,"19/5":0,"12/5":1,"28/7":0,"18/8":0},"totalFee":240,"members":[{"amount":240,"dates":["27/1","14/4","21/4","5/5","12/5","14/7","8/12","22/12"],"name":"Jason","count":8}],"count":8,"halfFee":0},{"name":"Tom","ballFee":210,"dateCounts":{"3/2":0,"14/7":0,"7/7":1,"1/12":1,"11/8":0,"8/12":1,"10/2":0,"27/1":0,"21/7":0,"24/2":1,"21/4":0,"5/5":0,"4/8":0,"22/12":1,"26/5":1,"15/12":0,"28/4":0,"14/4":0,"25/8":0,"19/5":0,"12/5":0,"28/7":1,"18/8":0},"totalFee":210,"members":[{"amount":210,"dates":["24/2","26/5","7/7","28/7","1/12","8/12","22/12"],"name":"Tom","count":7}],"count":7,"halfFee":0},{"name":"Kawai","ballFee":180,"dateCounts":{"3/2":1,"14/7":0,"7/7":0,"1/12":0,"11/8":0,"8/12":1,"10/2":0,"27/1":0,"21/7":0,"24/2":1,"21/4":0,"5/5":1,"4/8":0,"22/12":1,"26/5":1,"15/12":0,"28/4":0,"14/4":0,"25/8":0,"19/5":0,"12/5":0,"28/7":0,"18/8":0},"totalFee":180,"members":[{"amount":180,"dates":["3/2","24/2","5/5","26/5","8/12","22/12"],"name":"Kawai","count":6}],"count":6,"halfFee":0},{"name":"廸","ballFee":180,"dateCounts":{"3/2":0,"14/7":0,"7/7":0,"1/12":0,"11/8":0,"8/12":0,"10/2":0,"27/1":4,"21/7":0,"24/2":0,"21/4":0,"5/5":0,"4/8":0,"22/12":0,"26/5":0,"15/12":0,"28/4":1,"14/4":0,"25/8":0,"19/5":1,"12/5":0,"28/7":0,"18/8":0},"totalFee":180,"members":[{"amount":90,"dates":["27/1","28/4","19/5"],"name":"廸","count":3},{"amount":30,"dates":["27/1"],"name":"Mui (廸fd)","count":1},{"amount":30,"dates":["27/1"],"name":"Rex (廸fd)","count":1},{"amount":30,"dates":["27/1"],"name":"肥迪 (廸fd)","count":1}],"count":6,"halfFee":0},{"name":"培","ballFee":30,"dateCounts":{"3/2":0,"14/7":1,"7/7":0,"1/12":0,"11/8":0,"8/12":0,"10/2":0,"27/1":0,"21/7":0,"24/2":0,"21/4":0,"5/5":0,"4/8":0,"22/12":0,"26/5":0,"15/12":0,"28/4":0,"14/4":0,"25/8":0,"19/5":0,"12/5":0,"28/7":0,"18/8":0},"totalFee":30,"members":[{"amount":30,"dates":["14/7"],"name":"培","count":1}],"count":1,"halfFee":0},{"name":"Tim","ballFee":30,"dateCounts":{"3/2":0,"14/7":0,"7/7":0,"1/12":1,"11/8":0,"8/12":0,"10/2":0,"27/1":0,"21/7":0,"24/2":0,"21/4":0,"5/5":0,"4/8":0,"22/12":0,"26/5":0,"15/12":0,"28/4":0,"14/4":0,"25/8":0,"19/5":0,"12/5":0,"28/7":0,"18/8":0},"totalFee":30,"members":[{"amount":30,"dates":["1/12"],"name":"Tim","count":1}],"count":1,"halfFee":0}],"sessions":[{"ballFee":480,"players":["Gohey","Fung","yum (samson frd)","Samson frd (P)","Him","威","廸","肥迪 (廸fd)","Mui (廸fd)","Rex (廸fd)","Jason","聰 (吉fd)","samson frd (日希)","Samson","吉","Parco frd (Preey)"],"day":"二","count":16,"month":"2026-01","time":"21:00-23:00","date":"2026-01-27","halfFee":0,"note":"「風」= Fung；「肥廸」= 肥迪 (廸fd)","venue":"大埔體育館","totalFee":480},{"ballFee":390,"players":["Gohey","曦","Samson","yum (samson frd)","Him","Kawai","聰 (吉fd)","威","Samson frd (P)","samson frd (wah/華)","Parco","Parco frd (Nicole)","Parco frd (y)"],"day":"二","count":13,"month":"2026-02","time":"21:00-23:00","date":"2026-02-03","halfFee":0,"note":"原第 7 號空白；「華」= wah","venue":"大埔體育館","totalFee":390},{"ballFee":300,"players":["Him","曦","威","吉","聰 (吉fd)","yum (samson frd)","sing (曦fd)","hong (曦fd)","denny (曦fd)","9"],"day":"二","count":10,"month":"2026-02","time":"21:00-23:00","date":"2026-02-10","halfFee":0,"note":"原第 1、3 號空白；「康」= hong (曦fd)","venue":"大埔體育館","totalFee":300},{"ballFee":330,"players":["Gohey","Him","Tom","Samson","Kawai","吉","Fung","威","yum (samson frd)","Samson frd (P)","samson frd 座"],"day":"二","count":11,"month":"2026-02","time":"21:00-23:00","date":"2026-02-24","halfFee":0,"note":"Gohey（遲到）、tom（遲）；「風」= Fung","venue":"大埔體育館","totalFee":330},{"ballFee":240,"players":["Gohey","Mic","Jason","Po Hong (Mic fd)","曦","Him","威","sing (曦fd)"],"day":"二","count":8,"month":"2026-04","time":"21:00-23:00","date":"2026-04-14","halfFee":0,"note":"已去重（貼上兩次）","venue":"大埔體育館","totalFee":240},{"ballFee":360,"players":["Gohey","Mic","曦","Jason","Fung","Him","sing (曦fd)","吉","Parco","HM","9","hong (曦fd)"],"day":"二","count":12,"month":"2026-04","time":"21:00-23:00","date":"2026-04-21","halfFee":0,"note":"「風」= Fung；9（➕）= 9；朗fd = Parco fd (HM)","venue":"大埔體育館","totalFee":360},{"ballFee":390,"players":["Gohey","Fung","曦","sing (曦fd)","yum (samson frd)","Him","吉","聰 (吉fd)","廸","Parco","parco fd (Nam)","HM","parco fd (星)"],"day":"二","count":13,"month":"2026-04","time":"21:00-23:00","date":"2026-04-28","halfFee":0,"note":"","venue":"大埔體育館","totalFee":390},{"ballFee":330,"players":["Gohey","Fung","Kawai","Jason","Samson","Him","yum (samson frd)","samson frd (wah/華)","Parco","HM","Parco fd (Joe)"],"day":"二","count":11,"month":"2026-05","time":"21:00-23:00","date":"2026-05-05","halfFee":0,"note":"已去重（貼上兩次）","venue":"大埔體育館","totalFee":330},{"ballFee":390,"players":["Gohey","Mic","曦","sing (曦fd)","Him","yum (samson frd)","Samson frd (P)","吉","聰 (吉fd)","9","Jason","HM","Wai (parco fd)"],"day":"二","count":13,"month":"2026-05","time":"21:00-23:00","date":"2026-05-12","halfFee":0,"note":"原第 3 號空白；samsom frd( yum) 已併 yum","venue":"大埔體育館","totalFee":390},{"ballFee":390,"players":["Gohey","Samson","yum (samson frd)","Him","Fung","Mic","吉","聰 (吉fd)","廸","Parco","HM","9","Parco fd (Joe)"],"day":"二","count":13,"month":"2026-05","time":"21:00-23:00","date":"2026-05-19","halfFee":0,"note":"原有兩項編號 11.（HM、Joe）","venue":"大埔體育館","totalFee":390},{"ballFee":420,"players":["Gohey","Mic","Tom","Fung","賢","Him","吉","聰 (吉fd)","HM","Samson","Kawai","Samson Fd1","Samson Fd2","威"],"day":"二","count":14,"month":"2026-05","time":"21:00-23:00","date":"2026-05-26","halfFee":0,"note":"HM(朗fd) 已併 HM；威（遲到）與 Kawai 同場","venue":"大埔體育館","totalFee":420},{"ballFee":420,"players":["Gohey","曦","Tom","yum (samson frd)","Samson frd (P)","kevin (samson frd)","Him","Samson","sing (曦fd)","吉","鋒（吉fd）","9","HM","聰 (吉fd)"],"day":"二","count":14,"month":"2026-07","time":"21:00-23:00","date":"2026-07-07","halfFee":0,"note":"","venue":"大埔體育館","totalFee":420},{"ballFee":420,"players":["Gohey","Mic","Fung","Jason","Him","曦","吉","聰 (吉fd)","培","yum (samson frd)","sing (曦fd)","Yuk (samson frd)","hong (曦fd)","威"],"day":"二","count":14,"month":"2026-07","time":"21:00-23:00","date":"2026-07-14","halfFee":0,"note":"","venue":"大埔體育館","totalFee":420},{"ballFee":240,"players":["Gohey","Fung","Him","Mic","聰 (吉fd)","鋒（吉fd）","yum (samson frd)","Samson frd (P)"],"day":"二","count":8,"month":"2026-07","time":"21:00-23:00","date":"2026-07-21","halfFee":0,"note":"原第 5 號空白","venue":"大埔體育館","totalFee":240},{"ballFee":540,"players":["Gohey","Tom","賢","賢frd 1","Samson","9","9 fd 1","9 fd 2","yum (samson frd)","lok him (samson frd)","9 fd 3","Fung","賢frd 2","賢frd 3","鋒（吉fd）","Samson frd (P)","samson frd 座","婊 (samson frd)"],"day":"二","count":18,"month":"2026-07","time":"21:00-23:00","date":"2026-07-28","halfFee":0,"note":"原第 16 號空白；琴晚太夜冇update個list","venue":"大埔體育館","totalFee":540},{"ballFee":240,"players":["Gohey","威","Samson frd (P)","yum (samson frd)","lok him (samson frd)","吉","聰 (吉fd)","鋒（吉fd）"],"day":"二","count":8,"month":"2026-08","time":"21:00-23:00","date":"2026-08-04","halfFee":0,"note":"威（遲到）","venue":"大埔體育館","totalFee":240},{"ballFee":270,"players":["Gohey","Fung","yum (samson frd)","samson frd 座","Samson frd (P)","Him","lok him (samson frd)","聰 (吉fd)","鋒（吉fd）"],"day":"二","count":9,"month":"2026-08","time":"21:00-23:00","date":"2026-08-11","halfFee":0,"note":"原第 8 號空白","venue":"大埔體育館","totalFee":270},{"ballFee":270,"players":["Gohey","samson frd（未寫名）","Samson frd (P)","yum (samson frd)","Fung","Him","吉","聰 (吉fd)","鋒（吉fd）"],"day":"二","count":9,"month":"2026-08","time":"21:00-23:00","date":"2026-08-18","halfFee":148,"note":"含 1 位未寫名 samson frd；半場借予 Samson 隊波練波（另收半場 $148）","venue":"大埔體育館","totalFee":418},{"ballFee":360,"players":["Gohey","賢","賢 frd 1 Eddie","賢 frd 2 Edgar","賢 frd 3 Fai","Fung","yum (samson frd)","samson frd him","Him","婊 (samson frd)","Samson frd (P)","吉"],"day":"二","count":12,"month":"2026-08","time":"21:00-23:00","date":"2026-08-25","halfFee":0,"note":"含 samson frd him（暫與 lok him 分開）","venue":"大埔體育館","totalFee":360},{"ballFee":240,"players":["Gohey","Tom","sing (曦fd)","曦","Him","Fung","Jason (him fd)","Tim"],"day":"二","count":8,"month":"2026-12","time":"21:00-23:00","date":"2026-12-01","halfFee":148,"note":"原第 8 號空白；「風」= Fung；Jason (him fd) 分開計；半場借予 Samson 隊波練波（另收半場 $148）","venue":"大埔體育館","totalFee":388},{"ballFee":420,"players":["Gohey","Mic","Tom","曦","yum (samson frd)","Fung","Jason","婊 (samson frd)","吉","鋒（吉fd）","Kawai","sing (曦fd)","denny (曦fd)","lok him (samson frd)"],"day":"二","count":14,"month":"2026-12","time":"21:00-23:00","date":"2026-12-08","halfFee":0,"note":"","venue":"大埔體育館","totalFee":420},{"ballFee":210,"players":["Gohey","Fung","Mic","Samson frd (P)","Samson frd (P frd)","Samson frd (P frd frd)","鋒（吉fd）"],"day":"二","count":7,"month":"2026-12","time":"21:00-23:00","date":"2026-12-15","halfFee":0,"note":"「峰」= 鋒（吉fd）","venue":"大埔體育館","totalFee":210},{"ballFee":330,"players":["Gohey","Tom","Fung","Samson","Him","Mic","Jason","9","吉","鋒（吉fd）","Kawai"],"day":"二","count":11,"month":"2026-12","time":"21:00-23:00","date":"2026-12-22","halfFee":0,"note":"已確認 Mic 有出席","venue":"大埔體育館","totalFee":330}],"pnl":[{"net":184,"rent":296,"note":"27/1（每場 $296）","rentSessions":1,"month":"2026-01","ballFee":480,"totalRev":480,"halfFee":0,"due":"已確認","played":1},{"net":132,"rent":888,"note":"3/2、10/2、24/2（每場 $296）","rentSessions":3,"month":"2026-02","ballFee":1020,"totalRev":1020,"halfFee":0,"due":"27/11","played":3},{"net":102,"rent":888,"note":"14/4、21/4、28/4（每場 $296）","rentSessions":3,"month":"2026-04","ballFee":990,"totalRev":990,"halfFee":0,"due":"29/1","played":3},{"net":346,"rent":1184,"note":"5/5、12/5、19/5、26/5（每場 $296）","rentSessions":4,"month":"2026-05","ballFee":1530,"totalRev":1530,"halfFee":0,"due":"26/2","played":4},{"net":436,"rent":1184,"note":"7/7、14/7、21/7、28/7（每場 $296）","rentSessions":4,"month":"2026-07","ballFee":1620,"totalRev":1620,"halfFee":0,"due":"29/4","played":4},{"net":104,"rent":1184,"note":"4/8、11/8、18/8、25/8；18/8 借半場 $148","rentSessions":4,"month":"2026-08","ballFee":1140,"totalRev":1288,"halfFee":148,"due":"29/5","played":4},{"net":-132,"rent":1480,"note":"1/12、8/12、15/12、22/12、29/12（29/12 未打但已付場租 $296）；1/12 借半場 $148","rentSessions":5,"month":"2026-12","ballFee":1200,"totalRev":1348,"halfFee":148,"due":"25/9","played":4}]};
+const PAID_KEY = 'mingyan_2026_paid_from_0127_v1';
+let paidState = JSON.parse(localStorage.getItem(PAID_KEY) || '{}');
+let matrixRange = 'all';
+let sessionMonth = 'all';
+let expandedMatrix = new Set();
+
+function fmt(n) { return '$' + Number(n).toLocaleString('en-US'); }
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Tab 1: Collect
+function renderCollect() {
+  const q = (document.getElementById('collect-search').value || '').trim().toLowerCase();
+  const tbody = document.getElementById('collect-tbody');
+  tbody.innerHTML = '';
+  let paidSum = 0, totalSum = 0;
+
+  DATA.groups.forEach((g, idx) => {
+    totalSum += g.totalFee;
+    if (paidState[g.name]) paidSum += g.totalFee;
+    const matchText = (g.name + ' ' + g.members.map(m => m.name).join(' ')).toLowerCase();
+    if (q && !matchText.includes(q)) return;
+
+    const isPaid = !!paidState[g.name];
+    const tr = document.createElement('tr');
+    tr.className = 'group-row' + (isPaid ? ' is-paid' : '');
+    const subTag = g.members.length > 1 ? ' <span class="badge badge-blue">' + g.members.length + ' 項</span>' : '';
+    const halfTag = g.halfFee > 0 ? ' <span class="badge badge-warn">含半場</span>' : '';
+    tr.innerHTML =
+      '<td class="ctr" onclick="event.stopPropagation()"><input type="checkbox" class="paid-cb" ' + (isPaid ? 'checked' : '') + ' onchange="togglePaid(\'' + g.name.replace(/'/g,"\\'") + '\', this.checked)" /></td>' +
+      '<td><span class="caret" id="caret-' + idx + '">▶</span> <strong>' + g.name + '</strong>' + subTag + halfTag + '</td>' +
+      '<td class="num">' + g.count + '</td>' +
+      '<td class="num">' + fmt(g.ballFee) + '</td>' +
+      '<td class="num">' + (g.halfFee > 0 ? fmt(g.halfFee) : '—') + '</td>' +
+      '<td class="num"><strong>' + fmt(g.totalFee) + '</strong></td>' +
+      '<td class="ctr" onclick="event.stopPropagation()"><button class="btn" style="padding:4px 9px;font-size:12px" onclick="copyOneMsg(\'' + g.name.replace(/'/g,"\\'") + '\')">複製催數</button></td>';
+    tr.addEventListener('click', () => {
+      const dr = document.getElementById('detail-' + idx);
+      const c = document.getElementById('caret-' + idx);
+      dr.classList.toggle('open');
+      c.classList.toggle('open-caret');
+    });
+    tbody.appendChild(tr);
+
+    const dr = document.createElement('tr');
+    dr.className = 'detail-row';
+    dr.id = 'detail-' + idx;
+    let chips = g.members.map(m =>
+      '<div class="member-chip"><div><strong>' + m.name + '</strong>　' + m.count + ' 次 · ' + fmt(m.amount) + '</div>' +
+      '<div class="meta">' + m.dates.join('、') + '</div></div>'
+    ).join('');
+    if (g.halfFee > 0) {
+      chips += '<div class="member-chip" style="border-color:#fcd34d;background:#fffbeb"><div><strong>半場場租（隊波練波）</strong>　2 場 · ' + fmt(g.halfFee) + '</div><div class="meta">18/8（$148）、1/12（$148）</div></div>';
+    }
+    dr.innerHTML = '<td colspan="7"><div class="member-list">' + chips + '</div></td>';
+    tbody.appendChild(dr);
+  });
+
+  document.getElementById('paid-sum').textContent = fmt(paidSum);
+  document.getElementById('unpaid-sum').textContent = fmt(totalSum - paidSum);
+  const pct = totalSum > 0 ? Math.round(paidSum / totalSum * 100) : 0;
+  document.getElementById('paid-bar-fill').style.width = pct + '%';
+  document.getElementById('paid-pct').textContent = pct + '%';
+}
+
+function togglePaid(name, checked) {
+  if (checked) paidState[name] = true; else delete paidState[name];
+  localStorage.setItem(PAID_KEY, JSON.stringify(paidState));
+  renderCollect();
+}
+function resetPaid() {
+  if (!confirm('確定清除所有「已收」勾選記錄？')) return;
+  paidState = {};
+  localStorage.removeItem(PAID_KEY);
+  renderCollect();
+  toast('已重設勾選記錄');
+}
+function copyFps() {
+  navigator.clipboard.writeText('123658122').then(() => toast('已複製 FPS：123658122！'));
+}
+function copyOneMsg(name) {
+  const g = DATA.groups.find(x => x.name === name);
+  if (!g) return;
+  const parts = g.members.map(m => m.name + ' ' + m.count + '次 ' + fmt(m.amount));
+  if (g.halfFee > 0) parts.push('半場場租(18/8、1/12) ' + fmt(g.halfFee));
+  const msg = 'Hi ' + g.name + '，2026 銘恩籃球隊總數係 ' + fmt(g.totalFee) + '（' + parts.join(' + ') + '）。方便時可過數至 FPS：123658122 或掃 PayMe PayCode（Chun Hay Ko），唔該！';
+  navigator.clipboard.writeText(msg).then(() => toast('已複製 ' + g.name + ' 嘅催數訊息！'));
+}
+function copyCollectionMsg() {
+  const lines = ['🏀 2026 銘恩籃球隊收費總結（27/1 – 22/12，共 23 場，每人每次 $30）'];
+  DATA.groups.forEach(g => {
+    const status = paidState[g.name] ? ' ✅已收' : '';
+    const note = g.halfFee > 0 ? '（含朋友及半場 $296）' : (g.members.length > 1 ? '（含朋友）' : '');
+    lines.push('• ' + g.name + note + '：' + fmt(g.totalFee) + status);
+  });
+  lines.push('總應收：$8,276（波錢 $7,980 + 半場 $296）');
+  lines.push('過數資料：FPS 123658122 / PayMe（Chun Hay Ko）');
+  navigator.clipboard.writeText(lines.join('\n')).then(() => toast('已複製全隊 Signal 催數訊息！'));
+}
+document.getElementById('collect-search').addEventListener('input', renderCollect);
+
+// Tab 2: Matrix
+function getMatrixDates() {
+  if (matrixRange === 'h1') return DATA.dates.slice(0, 11);
+  if (matrixRange === 'h2') return DATA.dates.slice(11);
+  return DATA.dates;
+}
+function setMatrixRange(r, btn) {
+  matrixRange = r;
+  document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMatrix();
+}
+function toggleAllMatrix(open) {
+  expandedMatrix.clear();
+  if (open) DATA.groups.forEach(g => { if (g.members.length > 1) expandedMatrix.add(g.name); });
+  renderMatrix();
+}
+function renderMatrix() {
+  const dates = getMatrixDates();
+  let html = '<table class="matrix"><thead><tr><th class="sticky-col">聯絡人／隊員</th><th>次數</th><th>應付</th>';
+  dates.forEach(d => { html += '<th>' + d + '</th>'; });
+  html += '</tr></thead><tbody>';
+
+  DATA.groups.forEach(g => {
+    const hasKids = g.members.length > 1;
+    const isOpen = expandedMatrix.has(g.name);
+    const arrow = hasKids ? '<span class="caret ' + (isOpen ? 'open-caret' : '') + '">▶</span> ' : '<span class="caret"></span> ';
+    html += '<tr class="m-group" onclick="toggleMatrixGroup(\'' + g.name.replace(/'/g,"\\'") + '\',' + hasKids + ')">' +
+      '<td class="sticky-col">' + arrow + g.name + (hasKids ? ' <span class="muted">(' + g.members.length + ')</span>' : '') + '</td>' +
+      '<td><strong>' + g.count + '</strong></td>' +
+      '<td>' + fmt(g.ballFee) + '</td>';
+    dates.forEach(d => {
+      const c = g.dateCounts[d] || 0;
+      if (c === 0) {
+        html += '<td><span class="cell-dot">·</span></td>';
+      } else {
+        const cls = c === 1 ? 'lvl-1' : (c === 2 ? 'lvl-2' : (c === 3 ? 'lvl-3' : 'lvl-4'));
+        html += '<td title="' + g.name + '｜' + d + '：' + c + ' 人"><span class="cell-hit ' + cls + '">' + c + '</span></td>';
+      }
+    });
+    html += '</tr>';
+
+    if (hasKids) {
+      g.members.forEach(m => {
+        const set = new Set(m.dates);
+        html += '<tr class="m-member ' + (isOpen ? 'open' : '') + '">' +
+          '<td class="sticky-col">' + m.name + '</td>' +
+          '<td>' + m.count + '</td>' +
+          '<td>' + fmt(m.amount) + '</td>';
+        dates.forEach(d => {
+          html += set.has(d)
+            ? '<td title="' + m.name + '｜' + d + '"><span class="cell-chk">✓</span></td>'
+            : '<td><span class="cell-dot">·</span></td>';
+        });
+        html += '</tr>';
+      });
+    }
+  });
+
+  // Totals row
+  html += '<tr class="m-total"><td class="sticky-col">當日總人數</td><td>266</td><td>$7,980</td>';
+  dates.forEach(d => {
+    const sum = DATA.groups.reduce((acc, g) => acc + (g.dateCounts[d] || 0), 0);
+    html += '<td>' + sum + '</td>';
+  });
+  html += '</tr></tbody></table>';
+  document.getElementById('matrix-wrap').innerHTML = html;
+}
+function toggleMatrixGroup(name, hasKids) {
+  if (!hasKids) return;
+  if (expandedMatrix.has(name)) expandedMatrix.delete(name); else expandedMatrix.add(name);
+  renderMatrix();
+}
+
+// Tab 3: PnL
+function renderPnL() {
+  const maxVal = Math.max(...DATA.pnl.map(r => Math.max(r.totalRev, r.rent)));
+  const chart = document.getElementById('pnl-chart');
+  chart.innerHTML = DATA.pnl.map(r => {
+    const rw = Math.round(r.totalRev / maxVal * 100);
+    const cw = Math.round(r.rent / maxVal * 100);
+    const nCls = r.net >= 0 ? 'net-pos' : 'net-neg';
+    const nTxt = (r.net >= 0 ? '+' : '') + fmt(r.net);
+    return '<div class="bar-row">' +
+      '<div class="bar-month">' + r.month + '</div>' +
+      '<div class="bar-tracks">' +
+        '<div class="bar-line"><div class="bar rev" style="width:' + rw + '%"></div><span>' + fmt(r.totalRev) + '</span></div>' +
+        '<div class="bar-line"><div class="bar rent" style="width:' + cw + '%"></div><span>' + fmt(r.rent) + '</span></div>' +
+      '</div>' +
+      '<div class="bar-net ' + nCls + '">' + nTxt + '</div>' +
+    '</div>';
+  }).join('');
+
+  const tbody = document.getElementById('pnl-tbody');
+  let html = DATA.pnl.map(r => {
+    const nCls = r.net >= 0 ? 'net-pos' : 'net-neg';
+    return '<tr>' +
+      '<td><strong>' + r.month + '</strong></td>' +
+      '<td class="ctr">' + r.played + ' / ' + r.rentSessions + '</td>' +
+      '<td class="num">' + fmt(r.ballFee) + '</td>' +
+      '<td class="num">' + (r.halfFee > 0 ? fmt(r.halfFee) : '—') + '</td>' +
+      '<td class="num"><strong>' + fmt(r.totalRev) + '</strong></td>' +
+      '<td class="num">' + fmt(r.rent) + '</td>' +
+      '<td class="num ' + nCls + '"><strong>' + (r.net >= 0 ? '+' : '') + fmt(r.net) + '</strong></td>' +
+      '<td>' + r.due + '</td>' +
+      '<td class="muted">' + r.note + '</td>' +
+    '</tr>';
+  }).join('');
+  html += '<tr style="background:#f1f5f9;font-weight:800">' +
+    '<td>總計</td><td class="ctr">23 / 24</td><td class="num">$7,980</td><td class="num">$296</td>' +
+    '<td class="num">$8,276</td><td class="num">$7,104</td><td class="num net-pos">+$1,172</td>' +
+    '<td>—</td><td class="muted">含 29/12 已付場租 $296</td></tr>';
+  tbody.innerHTML = html;
+}
+
+// Tab 4: Sessions
+function renderMonthPills() {
+  const months = ['all', ...Array.from(new Set(DATA.sessions.map(s => s.month)))];
+  document.getElementById('month-pills').innerHTML = months.map(m =>
+    '<button class="pill ' + (sessionMonth === m ? 'active' : '') + '" onclick="setSessionMonth(\'' + m + '\')">' +
+    (m === 'all' ? '全部' : m.slice(5) + '月') + '</button>'
+  ).join('');
+}
+function setSessionMonth(m) {
+  sessionMonth = m;
+  renderMonthPills();
+  renderSessions();
+}
+function renderSessions() {
+  const q = (document.getElementById('session-search').value || '').trim().toLowerCase();
+  const grid = document.getElementById('session-grid');
+  const list = DATA.sessions.filter(s => {
+    if (sessionMonth !== 'all' && s.month !== sessionMonth) return false;
+    if (!q) return true;
+    return (s.date + ' ' + s.players.join(' ') + ' ' + s.note).toLowerCase().includes(q);
+  });
+  grid.innerHTML = list.map(s => {
+    const tags = s.players.map(p => '<span class="p-tag">' + p + '</span>').join('');
+    const halfBadge = s.halfFee > 0 ? ' <span class="badge badge-warn">半場 +' + fmt(s.halfFee) + '</span>' : '';
+    const noteDiv = s.note ? '<div class="s-note">' + s.note + '</div>' : '';
+    return '<div class="s-card">' +
+      '<div class="s-top"><span class="s-date">' + s.date + '（' + s.day + '）</span>' +
+      '<span class="badge badge-orange">' + s.count + ' 人 · ' + fmt(s.totalFee) + '</span></div>' +
+      '<div class="s-meta">' + s.venue + ' ' + s.time + halfBadge + '</div>' +
+      '<div class="p-tags">' + tags + '</div>' +
+      noteDiv +
+    '</div>';
+  }).join('') || '<div class="muted" style="padding:20px">搵唔到符合條件嘅場次。</div>';
+}
+document.getElementById('session-search').addEventListener('input', renderSessions);
+
+renderCollect();
+renderMatrix();
+renderPnL();
+renderMonthPills();
+renderSessions();
+</script>
+</body>
+</html>
